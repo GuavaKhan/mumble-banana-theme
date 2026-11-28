@@ -68,6 +68,10 @@ Mumble's theme sources are written in Sass, but they only use plain variables an
 | `build.py` | Builds `BananaBoiz/BananaBoiz.qss` from the sources |
 | `make_icons.py` | Generates the banana icons |
 
+## License
+
+[WTFPL](LICENSE), the same license as the Mumble theme this is built on: do whatever you want with it.
+
 ## Credits
 
 Based on Mumble's default theme ([mumble-voip/mumble](https://github.com/mumble-voip/mumble/tree/v1.5.939/themes/Default)), itself derived from MetroMumble by xPoke and Flat Mumble by xPaw, released under the WTFPL.
