@@ -16,9 +16,20 @@ The theme is built on Mumble's own Dark theme, so every window and control works
 | Orange with spots | shouting to several channels |
 | Green with a red slash | muted |
 
-Tested with Mumble 1.5 on Windows.
+Tested with Mumble 1.5 on Windows and on Linux (Flatpak, Steam Deck).
 
 ## Install
+
+**Linux, from a terminal:** this downloads the theme straight into Mumble's Themes folder. For the Flatpak install (including Steam Deck):
+
+```bash
+dir=~/.var/app/info.mumble.Mumble/data/Mumble/Mumble/Themes
+mkdir -p "$dir" && curl -fsSL https://github.com/GuavaKhan/mumble-banana-theme/raw/main/BananaBoiz.zip -o /tmp/BananaBoiz.zip && python3 -m zipfile -e /tmp/BananaBoiz.zip "$dir"
+```
+
+For a non-Flatpak install, use `dir=~/.local/share/Mumble/Mumble/Themes` instead. Then do steps 3 and 4 below.
+
+**Any system, by hand:**
 
 1. Download [`BananaBoiz.zip`](BananaBoiz.zip) (click it, then use the download button) and unzip it. You should get a folder named `BananaBoiz`.
 2. Move that folder into Mumble's `Themes` folder, so you end up with `Themes/BananaBoiz/theme.ini`. Create `Themes` if it doesn't exist:
@@ -31,7 +42,18 @@ Tested with Mumble 1.5 on Windows.
 
 To switch back, pick **Mumble - Dark** or **Mumble - Lite** in the same place.
 
-The Windows path is confirmed. The Linux and macOS paths come from where Mumble stores its data on those systems; if Mumble doesn't list the theme, look for the folder that holds `mumble.sqlite` and put `Themes` there.
+The Windows and Linux Flatpak paths are confirmed. The other paths come from where Mumble stores its data on those systems; if Mumble doesn't list the theme, look for the folder that holds `mumble.sqlite` and put `Themes` there.
+
+### Colors work but the icons aren't bananas
+
+1. **Quit Mumble fully and reopen it.** The icons load only at startup. Closing the window can leave Mumble running in the system tray, so use **Ctrl+Q** or Quit from the tray icon.
+2. **Check the file names (Linux and macOS).** If the files were copied over from Windows, some tools keep the Windows `\` in the names. Then you get files literally named `BananaBoiz\theme.ini` instead of a folder with `theme.ini` in it. Mumble still finds the colors, but not the icons. Starting Mumble from a terminal shows it: the log says the folder `has no theme.ini`, and the `qss` path contains `BananaBoiz\\BananaBoiz.qss`. To fix the names, quit Mumble and run this in the `Themes/BananaBoiz` folder:
+
+   ```bash
+   for f in *'\'*; do mv -- "$f" "${f##*'\'}"; done
+   ```
+
+   Then pick **Banana Boiz - Banana** again in Mumble's settings and restart Mumble. Installing with the terminal command above avoids the problem.
 
 ## Customize
 
@@ -49,7 +71,7 @@ python build.py
 python make_icons.py
 ```
 
-Copy the updated `BananaBoiz` folder into your Themes folder and restart Mumble.
+Copy the updated `BananaBoiz` folder into your Themes folder and restart Mumble. To update the download, run `python make_zip.py`, which rebuilds `BananaBoiz.zip` so it unpacks correctly on every system.
 
 You can replace other Mumble icons the same way, by dropping an SVG with the matching name into `BananaBoiz/` (e.g. `channel.svg`). Mumble checks the theme folder first and uses its built-in icon for anything missing.
 
@@ -67,6 +89,7 @@ Mumble's theme sources are written in Sass, but they only use plain variables an
 | `source/Imports/Base Theme.scss` | Mumble's stylesheet, unchanged (from Mumble v1.5.939) |
 | `build.py` | Builds `BananaBoiz/BananaBoiz.qss` from the sources |
 | `make_icons.py` | Generates the banana icons |
+| `make_zip.py` | Builds `BananaBoiz.zip` from the `BananaBoiz/` folder |
 
 ## License
 
