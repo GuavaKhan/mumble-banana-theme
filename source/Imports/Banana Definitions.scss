@@ -1,0 +1,87 @@
+// Banana Boiz colors: Mumble's Dark theme with warm dark browns
+// and banana-yellow accents. Edit these, then rebuild (see theme/README.md).
+
+$banana: #f5c518;        // main accent
+$banana-deep: #d9a90f;   // pressed accent
+$banana-soft: #ffd84d;   // links, focus
+$peel: #5a4a14;          // muted yellow-brown for hovers and selection
+$peel-dark: #4a3d12;
+
+$base-padding: 4px;
+$base-bg: #1f1b12;
+$base-hover: #2c2617;
+$base-pressed: #3d3420;
+$base-text: #f5efd9;
+$base-text-disabled: #5c5238;
+$base-border: #0f0c07;
+$base-border-focus: $banana-deep;
+$base-border-radius: 3px;
+$item-selected-active-bg: $peel-dark;
+$item-selected-active-border: 1px solid $banana-deep;
+$item-selected-inactive-bg: #332b19;
+$item-selected-inactive-border: 1px solid #332b19;
+$sub-bg: #15120c;
+$sub-hover: #2c2617;
+$sub-text: #e2d9bd;
+$sub-highlight: #4d4330;
+$dialog-bg: #1a170f;
+$median-bg: #221e14;
+$toolbutton-on: #3d3420;
+$toolbutton-border: #3d3420;
+$toolbutton-hover: $peel;
+$toolbutton-hover-border: $peel;
+$toolbutton-pressed: $base-pressed;
+$highlight-bg: $banana;
+$highlight-pressed: $banana-deep;
+$highlight-text: #1a1400;
+$menu-bg: #221e14;
+$menuitem-hover: $peel;
+$menuitem-border: $peel;
+$scrollbar-border: $base-border;
+$scrollbar-handle: #6b5d3a;
+$scrollbar-handle-border: $base-border;
+$scrollbar-handle-hover: #8f7c48;
+$input-bg: #15120c;
+$input-border: 1px solid #3a321d;
+$input-hover: #4d4330;
+$control-icon: #a8996c;
+$control-icon-disabled: #4d4330;
+$control-disabled: #26211a;
+$slider-groove: #3a321d;
+$slider-groove-border: #3a321d;
+$slider-fill: $banana-deep;
+$slider-fill-border: $banana-deep;
+$slider-handle: #c9b98a;
+$slider-handle-border: #1a1400;
+$slider-handle-focus: $banana-soft;
+$slider-handle-focus-border: #1a1400;
+$slider-handle-hover: #e2d9bd;
+$slider-handle-pressed: #fff3c4;
+$slider-handle-pressed-border: #1a1400;
+$tab-selected: #2c2617;
+$tab-deselected: #17140d;
+$tab-deselected-text: #c9bf9f;
+$tab-separator: #0f0c07;
+$tab-hover: $peel;
+$button-bg: #3a321d;
+$button-hover: #4a3f24;
+$button-focus: $peel;
+$button-focus-hover-bg: #6b5716;
+$button-focus-hover-border: #6b5716;
+$button-border: 1px solid #3a321d;
+$button-hover-border: #5c4e2c;
+$radio: url(skin:controls/radio_check_dark.svg);
+$radio_disabled: url(skin:controls/radio_check_disabled.svg);
+$checkbox: url(skin:controls/checkbox_check_dark.svg);
+$checkbox-disabled: url(skin:controls/checkbox_check_disabled.svg);
+$link: $banana-soft;
+
+$font-family: "Segoe UI", Frutiger, "Frutiger Linotype", "Dejavu Sans", "Helvetica Neue", "Microsoft YaHei UI", "PingFang SC", "Noto Sans SC", Arial, sans-serif;
+$font-size-bigger: 13pt;
+$font-size-big: 12pt;
+$font-size-normal: 10pt;
+$font-size-medium: 9pt;
+$font-size-small: 8pt;
+$font-size-extra-small: 7pt;
+$font-size-qslider-groove: 3pt;
+$font-size-qslider-handle: 4pt;
